@@ -12,10 +12,14 @@ jobs:
 
       - uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '17'
 
       - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 37.1
+        run: |
+          sdkmanager --install "platforms;android-37.1"
 
       - name: Build APK
         run: |
